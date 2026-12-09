@@ -29,5 +29,15 @@ resource "azurerm_traffic_manager_nested_endpoint" "traffic_manager_nested_endpo
       scope = subnet.value.scope
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
